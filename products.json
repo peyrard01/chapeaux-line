@@ -1,0 +1,23 @@
+[
+  {
+    "sku": "Atelier",
+    "name": "Atelier",
+    "price": 0,
+    "image": "assets/products/IMG_8433.jpg",
+    "description": "Fabrication 100% Artisanal."
+  },
+  {
+    "sku": "Modeles",
+    "name": "Panama Naturel",
+    "price": 0,
+    "image": "assets/products/IMG_8435.jpg",
+    "description": "Léger et respirant."
+  },
+  {
+    "sku": "Panama",
+    "name": "Panama Beige",
+    "price": 149,
+    "image": "assets/products/IMG_8434.jpg",
+    "description": "Léger et respirant."
+  }
+]

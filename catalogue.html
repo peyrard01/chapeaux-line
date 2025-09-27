@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Catalogue — Chapeaux Line</title><link rel="stylesheet" href="styles.css"/><link rel="icon" href="assets/logo-chapeau.svg" type="image/svg+xml"/></head>
+<body>
+<div class="promo-bar"></div>
+<header class="site-header"><a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-chapeau.svg" alt=""/><span class="logo-text">Chapeaux Line</span></a><nav class="nav"></nav></header>
+<main class="container"><h1>Catalogue</h1><div id="grid" class="product-grid">Chargement…</div></main>
+<footer class="site-footer"><p>© <span id="year"></span> Chapeaux Line.</p></footer>
+<script src="app.js"></script>
+<script>(function(){const grid=document.getElementById('grid');function eur(n){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);}function card(p){const n=document.createElement('article');n.className='product-card';n.innerHTML=`<img src="${p.image}" alt="${p.name}"><div class="pad"><div class="row"><span class="name">${p.name}</span><span class="price">${eur(p.price)}</span></div><p class="muted">${p.description||''}</p></div>`;return n;}fetch('products.json').then(r=>r.json()).then(items=>{grid.innerHTML='';items.forEach(p=>grid.appendChild(card(p)));}).catch(err=>{grid.innerHTML='<p style="color:#ff8a8a">Erreur : '+err+'</p>';});})();</script>
+</body></html>

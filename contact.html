@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Contact — Chapeaux Line</title><link rel="stylesheet" href="styles.css"/><link rel="icon" href="assets/logo-chapeau.svg" type="image/svg+xml"/></head>
+<body>
+<div class="promo-bar"></div>
+<header class="site-header"><a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-chapeau.svg" alt=""/><span class="logo-text">Chapeaux Line</span></a><nav class="nav"></nav></header>
+<main class="container"><h1>Contact</h1><p id="contactIntro" class="lead"></p><p class="muted">Email : <span id="contactEmail"></span></p>
+<form id="contactForm" class="card" onsubmit="event.preventDefault(); submitContact();"><div class="field"><label for="name">Nom</label><input id="name" name="name" required></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+<div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+<button class="btn btn-primary" type="submit">Envoyer</button><p id="contactResult" class="muted" style="margin-top:10px"></p></form></main>
+<footer class="site-footer"><p>© <span id="year"></span> Chapeaux Line.</p></footer>
+<script src="app.js"></script>
+<script>function submitContact(){const n=document.getElementById('name').value.trim();const e=document.getElementById('email').value.trim();const m=document.getElementById('message').value.trim();if(!n||!e||!m){document.getElementById('contactResult').textContent='Merci de compléter tous les champs.';return;}document.getElementById('contactResult').textContent='Merci '+n+' ! Votre message a été envoyé (démo).';document.getElementById('contactForm').reset();}</script>
+</body></html>

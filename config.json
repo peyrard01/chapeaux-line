@@ -1,0 +1,28 @@
+{
+  "siteName": "Chapeaux Line",
+  "slogan": "Créez le chapeau qui vous ressemble",
+  "promo": {
+    "enabled": true,
+    "text": "🔥 Promo spéciale : Livraison offerte dès 100 €",
+    "bg": "linear-gradient(90deg, #800020, #d4af37)",
+    "color": "#ffffff"
+  },
+  "menu": [
+    {
+      "label": "Catalogue",
+      "url": "catalogue.html"
+    },
+    {
+      "label": "Panier",
+      "url": "cart.html"
+    },
+    {
+      "label": "Contact",
+      "url": "contact.html"
+    }
+  ],
+  "contact": {
+    "intro": "Besoin d’un renseignement ? Écrivez‑nous via le formulaire ci‑dessous.",
+    "email": "contact@chapeauxline.example"
+  }
+}

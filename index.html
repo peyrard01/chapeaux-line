@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Chapeaux Line — Atelier & Boutique</title>
+  <meta name="description" content="Chapeaux Line : créez votre chapeau sur-mesure et découvrez notre collection."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <!-- 🟢 Favicon remplacé -->
+  <link rel="icon" href="assets/products/chap1.jpg" type="image/jpeg"/>
+</head>
+<body>
+<div class="promo-bar"></div>
+
+<header class="site-header">
+  <a class="logo" href="index.html">
+    <!-- 🟢 Logo remplacé -->
+    <img class="logo-icon" src="assets/products/chap1.jpg" alt="Logo Chapeaux Line" style="height:40px; border-radius:6px; object-fit:cover;"/>
+    <span class="logo-text">Chapeaux Line</span>
+  </a>
+  <nav class="nav"></nav>
+</header>
+
+<main class="container hero">
+  <section>
+    <h1 id="heroTitle"><span class="grad">Chapeaux Line</span><br>Créez le chapeau qui vous ressemble</h1>
+    <p id="heroSlogan" class="lead">Fedora intemporel, panama d’été, bonnet douillet ou casquette urbaine — composez, personnalisez et commandez facilement.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="catalogue.html">Découvrir le catalogue</a>
+      <a class="btn btn-accent" href="#best">Meilleures ventes</a>
+      <a class="btn" href="contact.html">Contact</a>
+    </div>
+    <ul class="trust">
+      <li>🇫🇷 Conçu & assemblé en France</li>
+      <li>♻️ Matières responsables</li>
+      <li>🔁 Retours sous 30 jours</li>
+    </ul>
+  </section>
+
+  <!-- 🟢 Image accueil remplacée -->
+  <section class="hero-art">
+    <img src="assets/products/chap1.jpg" alt="Chapeau en vedette"
+         style="width:100%;max-width:100%;height:340px;object-fit:cover;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.25)">
+  </section>
+</main>
+
+<section id="best" class="container">
+  <h2>Meilleures ventes</h2>
+  <div id="bestGrid" class="product-grid"></div>
+</section>
+
+<section class="container grid-3">
+  <article class="card"><h3>Qualité & savoir-faire</h3><p>Feutres, cotons et pailles premium, sélectionnés auprès d’ateliers reconnus.</p></article>
+  <article class="card"><h3>Sur-mesure simple</h3><p>Choisissez la forme, la taille et personnalisez la bande et la broderie.</p></article>
+  <article class="card"><h3>Éthique & durable</h3><p>Pièces réparables, emballages recyclés et production responsable.</p></article>
+</section>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> Chapeaux Line — Atelier de chapeaux personnalisés.</p>
+</footer>
+
+<script src="app.js"></script>
+<script>
+const grid=document.getElementById('bestGrid');
+fetch('products.json').then(r=>r.json()).then(items=>{
+  grid.innerHTML='';
+  items.slice(0,4).forEach(p=>{
+    const card=document.createElement('article');
+    card.className='product-card';
+    card.innerHTML=`<img src="${p.image}" alt="${p.name}">
+    <div class="pad">
+      <div class="row"><span class="name">${p.name}</span>
+      <span class="price">${new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(p.price)}</span></div>
+      <div class="row"><a class="btn" href="catalogue.html">Voir</a></div>
+    </div>`;
+    grid.appendChild(card);
+  });
+}).catch(()=>{
+  grid.innerHTML='<p class="muted">Ajoutez vos produits dans products.json pour afficher cette section.</p>';
+});
+</script>
+</body>
+</html>
